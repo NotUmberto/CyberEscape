@@ -134,16 +134,16 @@ h1.addEventListener("click", function() {
     }
 });
 
-function fullscreen() { 
-    document.documentElement.requestFullscreen();
-}
-
-//col bottone usciamo
-let fullscreenButton = document.getElementById("fullscreen-button");
-fullscreenButton.addEventListener("click", function() {
-    if (document.fullscreenElement) {
-        document.exitFullscreen();
-    } else {
-        document.documentElement.requestFullscreen();
-    }
-});
+//function fullscreen() { 
+//    document.documentElement.requestFullscreen();
+//}
+//
+////col bottone usciamo
+//let fullscreenButton = document.getElementById("fullscreen-button");
+//fullscreenButton.addEventListener("click", function() {
+//    if (document.fullscreenElement) {
+//        document.exitFullscreen();
+//    } else {
+//        document.documentElement.requestFullscreen();
+//    }
+//});

@@ -72,12 +72,40 @@ body > h1 {
 }
 
 body > h2 {
-    margin: 0 auto 28px;
+    margin: 0 auto 12px;
     color: #ffffff;
     font-size: clamp(1.25rem, 3vw, 1.8rem);
     text-align: center;
     text-shadow: 0 0 8px rgba(114, 212, 229, 0.45);
     animation: comparsa 0.8s ease-out 0.15s both;
+}
+
+#progress {
+    width: fit-content;
+    margin: 0 auto 10px;
+    padding: 8px 18px;
+    border: 3px solid #72d4e5;
+    border-radius: 999px;
+    color: #ffffff;
+    background: rgba(8, 17, 31, 0.75);
+    box-shadow: 0 4px 14px rgba(114, 212, 229, 0.25);
+    font-family: inherit;
+    font-size: 1.40rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-align: center;
+    text-shadow: 0 0 12px rgba(114, 212, 229, 0.7),
+        0 4px 0 #1d6680,
+        0 0 8px rgba(114, 212, 229, 0.45);
+}
+
+#progress.finished::after {
+    display: inline-block;
+    margin-left: 0.55em;
+    color: #5de39a;
+    content: "✓";
+    font-size: 1.15em;
+    text-shadow: 0 0 8px rgba(93, 227, 154, 0.8);
 }
 
 #chat-div {

@@ -201,10 +201,12 @@ body > h2 {
 
 #passwords-list p.correct {
     color: #5de39a;
+    animation: comparsa 0.45s ease-out both;
 }
 
 #passwords-list p.incorrect {
     color: #ef7882;
+    animation: comparsa 0.45s ease-out both;
 }
 
 #create-password {
@@ -224,17 +226,33 @@ body > h2 {
 
 #user-password {
     width: min(100%, 560px);
-    padding: 16px;
-    border: 2px solid #3c597d;
-    border-radius: 7px;
-    color: #edf4ff;
-    background: #0d192c;
+    padding: 18px 22px;
+    border: 2px solid #287f99;
+    border-radius: 10px;
+    color: #dffbff;
+    background: linear-gradient(135deg, #0d192c, #152640);
     font: inherit;
+    font-size: clamp(1.05rem, 2vw, 1.25rem);
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-align: center;
+    box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.3);
+    transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+#user-password::placeholder {
+    color: #8099b8;
+    font-weight: 400;
+    letter-spacing: 0.02em;
 }
 
 #user-password:focus {
     outline: none;
     border-color: #72d4e5;
+    box-shadow: 0 0 0 4px rgba(114, 212, 229, 0.18),
+        0 0 18px rgba(114, 212, 229, 0.35),
+        inset 0 2px 8px rgba(0, 0, 0, 0.25);
+    transform: translateY(-2px);
 }
 
 #check-password,
@@ -252,20 +270,23 @@ body > h2 {
 #password-feedback.valid {
     color: #5de39a;
     font-weight: 800;
+    animation: comparsa 0.45s ease-out both;
 }
 
 #password-feedback.invalid {
     color: #ef7882;
     font-weight: 800;
+    animation: comparsa 0.45s ease-out both;
 }
 
 #rules {
-    flex: 2;
+    flex: 2.4;
     min-width: 290px;
-    border-color: #72d4e5;
-    background: linear-gradient(160deg, rgba(38, 77, 108, 0.98), rgba(20, 42, 70, 0.98));
-    box-shadow: 0 0 0 3px rgba(114, 212, 229, 0.12),
-        0 8px 22px rgba(0, 0, 0, 0.4);
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
     text-align: left;
     animation: comparsa-da-destra 0.8s ease-out 0.35s both;
 }
@@ -279,7 +300,7 @@ body > h2 {
 }
 
 #rules li {
-    margin: 18px 0;
+    margin: 20px 0;
     color: #edf4ff;
     font-size: clamp(1.05rem, 1.8vw, 1.25rem);
     font-weight: 700;
@@ -380,7 +401,7 @@ body > h2 {
 }
 
 .terminal {
-    padding: 0 19px 16px;
+    padding: 0 24px 22px;
     border: 1px solid #253e67;
     border-radius: 12px;
     color: #98abc7;
@@ -392,9 +413,9 @@ body > h2 {
 
 .terminal-top {
     display: flex;
-    height: 35px;
-    margin: 0 -19px 13px;
-    padding: 0 13px;
+    height: 40px;
+    margin: 0 -24px 16px;
+    padding: 0 16px;
     border-bottom: 1px solid #253e67;
     align-items: center;
     gap: 6px;

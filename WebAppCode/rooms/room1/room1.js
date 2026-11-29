@@ -32,6 +32,13 @@ checkButton.addEventListener("click", function() {
     }
 });
 
+userPassword.addEventListener("keydown", function(event) {
+    if (event.key === "Enter") {
+        event.preventDefault();
+        checkButton.click();
+    }
+});
+
 homeButton.addEventListener("click", function() {
     window.location.href = "../../index.html";
 });

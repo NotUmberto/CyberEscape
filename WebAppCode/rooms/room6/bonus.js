@@ -43,8 +43,10 @@ function avviaMovimento() {
             if (parseInt(virus.style.top) > height && div.contains(virus)) {
                 div.removeChild(virus);
                 score -= 1;
+                lifes -= 1;
+                document.getElementById("lives-value").textContent = lifes;
 
-                if (score < 0) {
+                if (score < 0 || lifes <= 0) {
                     loseGame();
                 }
 
@@ -70,6 +72,27 @@ function clickVirus(newvirus) {
 
     newvirus.dataset.hit = "true";
     newvirus.classList.add("virus-hit");
+
+    //mostriamo il +1 per un secondo
+    let hit = document.createElement("span");
+    hit.textContent = "+1";
+    hit.classList.add("score-popup");
+    if (newvirus.dataset.type === "angry") {
+        hit.textContent = "+3";
+        hit.classList.add("score-popup-angry");
+    }
+    
+    hit.style.position = "absolute";
+    hit.style.left = newvirus.style.left;
+    hit.style.top = newvirus.style.top;
+    hit.style.zIndex = "1000";
+
+    div.appendChild(hit);
+    setTimeout(function() {
+        if (div.contains(hit)) {
+            div.removeChild(hit);
+        }
+    }, 1000);
 
     setTimeout(function() {
         if (div.contains(newvirus)) {
@@ -209,6 +232,8 @@ function resetGame() {
     isPaused = false;
     isGameOver = false;
 
+    lifes = 7;
+    document.getElementById("lives-value").textContent = lifes;
     temp_time = 2000;
     temp_speed = 20;
     score = 0;

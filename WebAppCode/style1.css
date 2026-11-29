@@ -529,6 +529,66 @@ body > p {
     animation-delay: 1.8s;
 }
 
+.virus-decoration {
+    position: absolute;
+    z-index: 0;
+    width: clamp(32px, 3.5vw, 46px);
+    opacity: 0.16;
+    filter: hue-rotate(70deg) saturate(0.75) drop-shadow(0 0 8px rgba(101, 255, 154, 0.35));
+    pointer-events: none;
+    animation: virus-drift 7s ease-in-out infinite;
+}
+
+.virus-one {
+    top: 16%;
+    left: 5%;
+    --virus-angle: -14deg;
+}
+
+.virus-two {
+    top: 38%;
+    right: 4%;
+    --virus-angle: 16deg;
+    animation-delay: -2s;
+}
+
+.virus-three {
+    top: 70%;
+    left: 4%;
+    --virus-angle: 10deg;
+    animation-delay: -4s;
+}
+
+.virus-four {
+    top: 84%;
+    right: 6%;
+    --virus-angle: -12deg;
+    animation-delay: -1s;
+}
+
+@media (max-width: 500px) {
+    .virus-decoration {
+        width: 30px;
+        opacity: 0.1;
+    }
+
+    .virus-three,
+    .virus-four {
+        display: none;
+    }
+}
+
+@keyframes virus-drift {
+    0%,
+    100% {
+        transform: translateY(0) rotate(var(--virus-angle));
+    }
+
+    50% {
+        transform: translateY(-9px) rotate(var(--virus-angle));
+    }
+}
+
 @keyframes twinkle {
     0%, 100% {
         opacity: 0.25;
@@ -548,10 +608,12 @@ body > p {
     padding: 0 24px 22px;
     border: 2px solid #253e67;
     border-radius: 12px;
-    color: #98abc7;
+    color: #c2d0e3;
     background: #080f20;
     font-family: "Courier New", monospace;
-    font-size: clamp(0.85rem, 1.8vw, 1rem);
+    font-size: clamp(0.92rem, 1.8vw, 1.05rem);
+    font-weight: 500;
+    line-height: 1.5;
     text-align: left;
     box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
 }
@@ -578,8 +640,9 @@ body > p {
 
 .terminal-name {
     margin-left: 7px;
-    color: #607797;
-    font-size: 0.78rem;
+    color: #8197b5;
+    font-size: 0.82rem;
+    font-weight: 600;
 }
 
 .terminal p {

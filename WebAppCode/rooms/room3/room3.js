@@ -1,6 +1,7 @@
 let right_answers=0;
 
 let response_span = document.getElementById("response");
+let progress_span = document.getElementById("progress");
 
 let save_span = document.getElementById("save-photo");
 let share_span = document.getElementById("share-photo");
@@ -75,7 +76,10 @@ home_button.disabled=true;
 home_button.classList.add("disabled-button");
 
 function check_answers() {
+    progress_span.textContent = right_answers + "/3";
+
     if (right_answers === 3) {
+        progress_span.classList.add("finished");
         home_button.disabled=false;
         home_span.textContent = "Hai risposto correttamente a tutte le domande! Ora puoi tornare alla Home!";
         home_button.classList.remove("disabled-button");

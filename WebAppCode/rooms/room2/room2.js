@@ -91,6 +91,7 @@ mailFrom.addEventListener("click", mail_from_click);
 
 function checkEnd() {
     if(num_answer==7){
+        points.classList.add("finished");
         let endMessage=document.getElementById("end-message");
         endMessage.textContent="Complimenti! Hai trovato tutti gli indizi! Ora puoi passare alla stanza successiva.";
         endMessage.classList.remove("notfinished");

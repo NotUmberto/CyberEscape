@@ -64,7 +64,7 @@ body {
 h1 {
     margin: 0 0 4px;
     color: #ffffff;
-    font-size: clamp(1.8rem, 4.5vw, 3rem);
+    font-size: clamp(2rem, 5vw, 3.4rem);
     text-align: center;
     text-shadow: 0 0 12px rgba(114, 212, 229, 0.7),
         0 4px 0 #1d6680;
@@ -81,7 +81,7 @@ body > h2 {
 }
 
 #mail-div {
-    width: min(96%, 1100px);
+    width: min(98%, 1200px);
     margin: 0 auto;
     overflow: hidden;
     color: #17233c;
@@ -158,10 +158,10 @@ body > h2 {
 }
 
 #bodymail-div {
-    padding: clamp(12px, 2vw, 20px);
+    padding: clamp(16px, 2.4vw, 26px);
     background: #ffffff;
-    font-size: clamp(0.78rem, 1.2vw, 0.92rem);
-    line-height: 1.3;
+    font-size: clamp(0.9rem, 1.4vw, 1.05rem);
+    line-height: 1.45;
     text-align: left;
 }
 
@@ -225,17 +225,17 @@ body > h2 {
 
 #comment {
     width: min(94%, 1000px);
-    margin: 18px auto 0;
+    margin: 10px auto 0;
     padding: 0 20px 18px;
     overflow: hidden;
-    color: #98abc7;
+    color: #c2d0e3;
     background: #080f20;
     border: 2px solid #253e67;
     border-radius: 12px;
     box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
     font-family: "Courier New", monospace;
-    font-size: clamp(0.82rem, 1.3vw, 1rem);
-    font-weight: 400;
+    font-size: clamp(0.9rem, 1.4vw, 1.05rem);
+    font-weight: 500;
     line-height: 1.5;
     text-align: left;
     animation: none;
@@ -271,8 +271,9 @@ body > h2 {
 
 #comment .terminal-name {
     margin-left: 7px;
-    color: #607797;
-    font-size: 0.75rem;
+    color: #8197b5;
+    font-size: 0.82rem;
+    font-weight: 600;
 }
 
 #comment #escape-text {
@@ -286,11 +287,31 @@ body > h2 {
 }
 
 #points {
-    margin: 6px auto;
+    width: fit-content;
+    margin: 10px auto 0;
+    padding: 8px 18px;
+    border: 3px solid #72d4e5;
+    border-radius: 999px;
     color: #ffffff;
-    font-size: clamp(1rem, 1.8vw, 1.25rem);
+    background: rgba(8, 17, 31, 0.75);
+    box-shadow: 0 4px 14px rgba(114, 212, 229, 0.25);
+    font-family: inherit;
+    font-size: 1.4rem;
     font-weight: 800;
+    letter-spacing: 0.08em;
     text-align: center;
+    text-shadow: 0 0 12px rgba(114, 212, 229, 0.7),
+        0 4px 0 #1d6680,
+        0 0 8px rgba(114, 212, 229, 0.45);
+}
+
+#points.finished::after {
+    display: inline-block;
+    margin-left: 0.55em;
+    color: #5de39a;
+    content: "✓";
+    font-size: 1.15em;
+    text-shadow: 0 0 8px rgba(93, 227, 154, 0.8);
 }
 
 #home-button {
